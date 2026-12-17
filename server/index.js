@@ -10,7 +10,7 @@ import { randomUUID } from 'node:crypto';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
-const PORT = Number(process.env.API_PORT || 4000);
+const PORT = Number(process.env.PORT || process.env.API_PORT || 4000);
 const JWT_SECRET = process.env.JWT_SECRET || 'algopath-local-development-secret-change-before-deployment';
 const DB_FILE = path.join(__dirname, 'data', 'users.json');
 app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
